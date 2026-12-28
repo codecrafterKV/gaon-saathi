@@ -9,6 +9,7 @@ describe('detectPersonalInfo', () => {
     expect(detectPersonalInfo('Call me on 98765 43210')).toContain('a phone number')
     expect(detectPersonalInfo('write to ram@example.com')).toContain('an email address')
     expect(detectPersonalInfo('aadhaar 1234 5678 9012')).toContain('an Aadhaar-like number')
+    expect(detectPersonalInfo('aadhaar 1234-5678-9012')).toContain('an Aadhaar-like number')
     expect(detectPersonalInfo('My name is Sunita')).toContain('your name')
   })
   it('does not warn on normal descriptions', () => {

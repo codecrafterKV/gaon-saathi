@@ -10,7 +10,7 @@ export function detectPersonalInfo(text) {
   const compact = text.replace(/[\s-]/g, '')
   if (/(?:\+?91|0)?[6-9]\d{9}(?!\d)/.test(compact)) warnings.push('a phone number')
   if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) warnings.push('an email address')
-  if (/(?<!\d)\d{4}\s?\d{4}\s?\d{4}(?!\d)/.test(text)) warnings.push('an Aadhaar-like number')
+  if (/(?<!\d)\d{4}[\s-]?\d{4}[\s-]?\d{4}(?!\d)/.test(text)) warnings.push('an Aadhaar-like number')
   if (/\b(my name is|my name's|mera naam|mera nam)\b/i.test(text)) warnings.push('your name')
   if (/\b(my house|my home|mera ghar|i live at|i live in|my address)\b/i.test(text)) warnings.push('where you live')
   return warnings
